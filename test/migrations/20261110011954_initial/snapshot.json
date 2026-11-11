@@ -1,0 +1,2162 @@
+{
+  "type": "base",
+  "version": "9",
+  "dialect": "postgres",
+  "id": "9ca4e319-1c19-49fe-9ad6-b6eb7f7c4a57",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "central_pi_document_revision_kind"
+      ],
+      "writes": [
+        "s|enum|public.central_pi_document_revision_kind",
+        "n|enum|public.central_pi_document_revision_kind",
+        "e|enum|public.central_pi_document_revision_kind",
+        "n|type|public.central_pi_document_revision_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "central_pi_record_type"
+      ],
+      "writes": [
+        "s|enum|public.central_pi_record_type",
+        "n|enum|public.central_pi_record_type",
+        "e|enum|public.central_pi_record_type",
+        "n|type|public.central_pi_record_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_sequence",
+      "statementTarget": [
+        "sequence",
+        "public",
+        "central_pi_commit_seq"
+      ],
+      "writes": [
+        "s|seq|public.central_pi_commit_seq",
+        "n|seq|public.central_pi_commit_seq",
+        "e|seq|public.central_pi_commit_seq",
+        "n|rel|public.central_pi_commit_seq"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_conversations"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_conversations",
+        "n|tbl|public.central_pi_conversations",
+        "e|tbl|public.central_pi_conversations",
+        "n|rel|public.central_pi_conversations",
+        "n|type|public.central_pi_conversations",
+        "n|rel|public.central_pi_conversations_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_document_revisions"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_document_revisions",
+        "n|tbl|public.central_pi_document_revisions",
+        "e|tbl|public.central_pi_document_revisions",
+        "n|rel|public.central_pi_document_revisions",
+        "n|type|public.central_pi_document_revisions",
+        "n|rel|public.central_pi_document_revisions_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.central_pi_document_revision_kind"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_documents"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_documents",
+        "n|tbl|public.central_pi_documents",
+        "e|tbl|public.central_pi_documents",
+        "n|rel|public.central_pi_documents",
+        "n|type|public.central_pi_documents",
+        "n|rel|public.central_pi_documents_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_entries"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_entries",
+        "n|tbl|public.central_pi_entries",
+        "e|tbl|public.central_pi_entries",
+        "n|rel|public.central_pi_entries",
+        "n|type|public.central_pi_entries",
+        "n|rel|public.central_pi_entries_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_id_counters"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_id_counters",
+        "n|tbl|public.central_pi_id_counters",
+        "e|tbl|public.central_pi_id_counters",
+        "n|rel|public.central_pi_id_counters",
+        "n|type|public.central_pi_id_counters",
+        "n|rel|public.central_pi_id_counters_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_record_ids"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_record_ids",
+        "n|tbl|public.central_pi_record_ids",
+        "e|tbl|public.central_pi_record_ids",
+        "n|rel|public.central_pi_record_ids",
+        "n|type|public.central_pi_record_ids",
+        "n|rel|public.central_pi_record_ids_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.central_pi_record_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_submissions"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_submissions",
+        "n|tbl|public.central_pi_submissions",
+        "e|tbl|public.central_pi_submissions",
+        "n|rel|public.central_pi_submissions",
+        "n|type|public.central_pi_submissions",
+        "n|rel|public.central_pi_submissions_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_tasks"
+      ],
+      "writes": [
+        "s|tbl|public.central_pi_tasks",
+        "n|tbl|public.central_pi_tasks",
+        "e|tbl|public.central_pi_tasks",
+        "n|rel|public.central_pi_tasks",
+        "n|type|public.central_pi_tasks",
+        "n|rel|public.central_pi_tasks_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_conversations",
+        "central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index",
+        "n|idx|public.central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index",
+        "e|idx|public.central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index",
+        "n|rel|public.central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_conversations",
+        "n|sch|public",
+        "n|col|public.central_pi_conversations.instance_id",
+        "n|col|public.central_pi_conversations.owner_conversation_id",
+        "n|col|public.central_pi_conversations.conversation_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_conversations",
+        "central_pi_conversations_instance_id_owner_task_id_conversation_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_conversations_instance_id_owner_task_id_conversation_id_index",
+        "n|idx|public.central_pi_conversations_instance_id_owner_task_id_conversation_id_index",
+        "e|idx|public.central_pi_conversations_instance_id_owner_task_id_conversation_id_index",
+        "n|rel|public.central_pi_conversations_instance_id_owner_task_id_conversation_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_conversations",
+        "n|sch|public",
+        "n|col|public.central_pi_conversations.instance_id",
+        "n|col|public.central_pi_conversations.owner_task_id",
+        "n|col|public.central_pi_conversations.conversation_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_document_revisions",
+        "central_pi_document_revisions_instance_id_document_id_kind_seq_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_document_revisions_instance_id_document_id_kind_seq_index",
+        "n|idx|public.central_pi_document_revisions_instance_id_document_id_kind_seq_index",
+        "e|idx|public.central_pi_document_revisions_instance_id_document_id_kind_seq_index",
+        "n|rel|public.central_pi_document_revisions_instance_id_document_id_kind_seq_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_document_revisions",
+        "n|sch|public",
+        "n|col|public.central_pi_document_revisions.instance_id",
+        "n|col|public.central_pi_document_revisions.document_id",
+        "n|col|public.central_pi_document_revisions.kind",
+        "n|col|public.central_pi_document_revisions.seq"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_current_address_idx"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_current_address_idx",
+        "n|idx|public.central_pi_documents_current_address_idx",
+        "e|idx|public.central_pi_documents_current_address_idx",
+        "n|rel|public.central_pi_documents_current_address_idx"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.family",
+        "n|col|public.central_pi_documents.key_value"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_address_idx"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_address_idx",
+        "n|idx|public.central_pi_documents_address_idx",
+        "e|idx|public.central_pi_documents_address_idx",
+        "n|rel|public.central_pi_documents_address_idx"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.family",
+        "n|col|public.central_pi_documents.key_value",
+        "n|col|public.central_pi_documents.created_at",
+        "n|col|public.central_pi_documents.retired_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_instance_id_scope_kind_owner_id_document_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_document_id_index",
+        "n|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_document_id_index",
+        "e|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_document_id_index",
+        "n|rel|public.central_pi_documents_instance_id_scope_kind_owner_id_document_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.document_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "n|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "e|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "n|rel|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.document_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_entries",
+        "central_pi_entries_instance_id_conversation_id_entry_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_entries_instance_id_conversation_id_entry_id_index",
+        "n|idx|public.central_pi_entries_instance_id_conversation_id_entry_id_index",
+        "e|idx|public.central_pi_entries_instance_id_conversation_id_entry_id_index",
+        "n|rel|public.central_pi_entries_instance_id_conversation_id_entry_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_entries",
+        "n|sch|public",
+        "n|col|public.central_pi_entries.instance_id",
+        "n|col|public.central_pi_entries.conversation_id",
+        "n|col|public.central_pi_entries.entry_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_entries",
+        "central_pi_entries_heads_idx"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_entries_heads_idx",
+        "n|idx|public.central_pi_entries_heads_idx",
+        "e|idx|public.central_pi_entries_heads_idx",
+        "n|rel|public.central_pi_entries_heads_idx"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_entries",
+        "n|sch|public",
+        "n|col|public.central_pi_entries.instance_id",
+        "n|col|public.central_pi_entries.conversation_id",
+        "n|col|public.central_pi_entries.entry_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_submissions",
+        "central_pi_submissions_instance_id_conversation_id_request_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_submissions_instance_id_conversation_id_request_id_index",
+        "n|idx|public.central_pi_submissions_instance_id_conversation_id_request_id_index",
+        "e|idx|public.central_pi_submissions_instance_id_conversation_id_request_id_index",
+        "n|rel|public.central_pi_submissions_instance_id_conversation_id_request_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_submissions",
+        "n|sch|public",
+        "n|col|public.central_pi_submissions.instance_id",
+        "n|col|public.central_pi_submissions.conversation_id",
+        "n|col|public.central_pi_submissions.request_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_submissions",
+        "central_pi_submissions_instance_id_conversation_id_submission_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_submissions_instance_id_conversation_id_submission_id_index",
+        "n|idx|public.central_pi_submissions_instance_id_conversation_id_submission_id_index",
+        "e|idx|public.central_pi_submissions_instance_id_conversation_id_submission_id_index",
+        "n|rel|public.central_pi_submissions_instance_id_conversation_id_submission_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_submissions",
+        "n|sch|public",
+        "n|col|public.central_pi_submissions.instance_id",
+        "n|col|public.central_pi_submissions.conversation_id",
+        "n|col|public.central_pi_submissions.submission_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_submissions",
+        "central_pi_submissions_instance_id_status_submission_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_submissions_instance_id_status_submission_id_index",
+        "n|idx|public.central_pi_submissions_instance_id_status_submission_id_index",
+        "e|idx|public.central_pi_submissions_instance_id_status_submission_id_index",
+        "n|rel|public.central_pi_submissions_instance_id_status_submission_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_submissions",
+        "n|sch|public",
+        "n|col|public.central_pi_submissions.instance_id",
+        "n|col|public.central_pi_submissions.status",
+        "n|col|public.central_pi_submissions.submission_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_status_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_status_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_status_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_status_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_status_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.status",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_conversation_id_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_conversation_id_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_conversation_id_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_conversation_id_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_conversation_id_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.conversation_id",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_kind_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_kind_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.kind",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_abort_requested_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_abort_requested_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_abort_requested_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_abort_requested_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_abort_requested_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.abort_requested",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_background_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_background_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_background_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_background_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_background_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.background",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "central_pi_document_revisions"
+      ],
+      "writes": [
+        "s|fk|public.central_pi_document_revisions.central_pi_document_revisions_3D4vAgdKQNyL_fkey",
+        "n|fk|public.central_pi_document_revisions.central_pi_document_revisions_3D4vAgdKQNyL_fkey",
+        "e|fk|public.central_pi_document_revisions.central_pi_document_revisions_3D4vAgdKQNyL_fkey",
+        "n|con|public.central_pi_document_revisions.central_pi_document_revisions_3D4vAgdKQNyL_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_document_revisions",
+        "n|sch|public",
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_document_revisions.instance_id",
+        "n|col|public.central_pi_document_revisions.document_id",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.document_id",
+        "e|uniqueness|public.central_pi_documents.document_id.instance_id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "central_pi_conversations",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_document_revisions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_documents",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_entries",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_id_counters",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_record_ids",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_submissions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_tasks",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_document_revision_kind",
+      "values": [
+        "base",
+        "delta"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_record_type",
+      "values": [
+        "conversation",
+        "entry",
+        "task",
+        "submission",
+        "document"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "conversation_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'id')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "owner_conversation_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" #>> '{owner,conversationId}')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "owner_task_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" #>> '{owner,taskId}')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "record",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "document_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "seq",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "kind",
+      "type": "central_pi_document_revision_kind",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "version",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "content",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "document_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'id')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" ->> 'kind'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "family",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" ? 'key'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "key_value",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "coalesce(\"record\" ->> 'key', '')",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "scope_kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" #>> '{scope,kind}'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "owner_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "case \"record\" #>> '{scope,kind}'\n          when 'session' then 0\n          when 'conversation' then (\"record\" #>> '{scope,conversationId}')::bigint\n          when 'task' then (\"record\" #>> '{scope,taskId}')::bigint\n        end",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "created_at",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'createdAt')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "retired_at",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'retiredAt')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "record",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "entry_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'id')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "conversation_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'conversationId')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "head",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'head')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "commit_seq",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "record",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_id_counters",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_id_counters",
+      "name": "reserved_through",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_record_ids",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_record_ids",
+      "name": "record_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_record_ids",
+      "name": "record_type",
+      "type": "central_pi_record_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "submission_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'id')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "conversation_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'conversationId')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "request_id",
+      "type": "bytea",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" ->> 'status'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "record",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "instance_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "task_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'id')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "conversation_id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'conversationId')::bigint",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "kind",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" ->> 'kind'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "status",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "\"record\" #>> '{state,status}'",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "abort_requested",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'abortRequested')::boolean",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "background",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": {
+        "as": "(\"record\" ->> 'background')::boolean",
+        "type": "stored"
+      },
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "record",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "central_pi_conversations_instance_id_owner_conversation_id_conversation_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "central_pi_conversations_instance_id_owner_task_id_conversation_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "central_pi_document_revisions_instance_id_document_id_kind_seq_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "document_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "seq",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "central_pi_documents_current_address_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "scope_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "family",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "key_value",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "(\"retired_at\" is null)",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "central_pi_documents_address_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "scope_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "family",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "key_value",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "retired_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "central_pi_documents_instance_id_scope_kind_owner_id_document_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "scope_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "document_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "scope_kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "owner_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "document_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "central_pi_entries_instance_id_conversation_id_entry_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "entry_id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "central_pi_entries_heads_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "entry_id",
+          "isExpression": false,
+          "asc": false,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": "(\"head\" is not null)",
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "central_pi_submissions_instance_id_conversation_id_request_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "request_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "central_pi_submissions_instance_id_conversation_id_submission_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "submission_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "central_pi_submissions_instance_id_status_submission_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "submission_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_instance_id_status_task_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "status",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_instance_id_conversation_id_task_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "conversation_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_instance_id_kind_task_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "kind",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_instance_id_abort_requested_task_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "abort_requested",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_instance_id_background_task_id_index",
+      "nameExplicit": false,
+      "columns": [
+        {
+          "value": "instance_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "background",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "task_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "concurrently": false,
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "central_pi_document_revisions_3D4vAgdKQNyL_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "instance_id",
+        "document_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "central_pi_documents",
+      "columnsTo": [
+        "instance_id",
+        "document_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_conversations",
+      "name": "central_pi_conversations_pkey",
+      "columns": [
+        "instance_id",
+        "conversation_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_document_revisions",
+      "name": "central_pi_document_revisions_pkey",
+      "columns": [
+        "instance_id",
+        "document_id",
+        "seq"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_documents",
+      "name": "central_pi_documents_pkey",
+      "columns": [
+        "instance_id",
+        "document_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_entries",
+      "name": "central_pi_entries_pkey",
+      "columns": [
+        "instance_id",
+        "entry_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_record_ids",
+      "name": "central_pi_record_ids_pkey",
+      "columns": [
+        "instance_id",
+        "record_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_submissions",
+      "name": "central_pi_submissions_pkey",
+      "columns": [
+        "instance_id",
+        "submission_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_tasks",
+      "name": "central_pi_tasks_pkey",
+      "columns": [
+        "instance_id",
+        "task_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_id_counters",
+      "name": "central_pi_id_counters_pkey",
+      "columns": [
+        "instance_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "name": "central_pi_commit_seq",
+      "incrementBy": "1",
+      "minValue": "1",
+      "maxValue": "9007199254740991",
+      "startWith": "1",
+      "cacheSize": 1,
+      "cycle": false,
+      "entityType": "sequences"
+    }
+  ]
+}

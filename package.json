@@ -1,0 +1,59 @@
+{
+  "name": "central-pi-durable",
+  "version": "0.1.0",
+  "description": "PostgreSQL storage for Pi Durable with prefixed Drizzle schemas and grouped commits",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./schema": {
+      "types": "./dist/schema/index.d.ts",
+      "import": "./dist/schema/index.js",
+      "default": "./dist/schema/index.js"
+    },
+    "./relations": {
+      "types": "./dist/relations.d.ts",
+      "import": "./dist/relations.js",
+      "default": "./dist/relations.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "src", "docs", "LICENSE", "third_party_notices.md"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "packageManager": "bun@1.4.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "test": "bun test",
+    "test:conformance": "bun test test/storage-conformance.test.ts",
+    "test:migrations": "baseline=$(mktemp -d ./test/.baseline.XXXXXX) && drizzle-kit generate --dialect postgresql --schema ./test/schema.ts --out \"$baseline\" --name initial && rm -rf ./test/migrations && mv \"$baseline\" ./test/migrations",
+    "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "prepack": "npm run check && npm run build"
+  },
+  "peerDependencies": {
+    "@earendil-works/chord": "1.5.2",
+    "@earendil-works/pi-durable": "1.5.2",
+    "drizzle-orm": "1.0.0-rc.5"
+  },
+  "devDependencies": {
+    "@earendil-works/chord": "1.5.2",
+    "@earendil-works/pi-durable": "1.5.2",
+    "@electric-sql/pglite": "0.5.16",
+    "@types/bun": "1.4.4",
+    "drizzle-kit": "1.0.0-rc.5",
+    "drizzle-orm": "1.0.0-rc.5",
+    "typescript": "7.0.2"
+  }
+}
