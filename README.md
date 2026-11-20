@@ -14,8 +14,8 @@ Install the adapter and its compatible peer dependencies. The examples below
 use the `pg` driver:
 
 ```sh
-npm install central-pi-durable @earendil-works/pi-durable@1.5.2 \
-  @earendil-works/chord@1.5.2 drizzle-orm@1.0.0-rc.5 pg
+npm install central-pi-durable @earendil-works/pi-durable@1.6.0 \
+  @earendil-works/chord@1.6.0 drizzle-orm@1.0.0-rc.5 pg
 npm install --save-dev drizzle-kit@1.0.0-rc.5 @types/pg
 ```
 
