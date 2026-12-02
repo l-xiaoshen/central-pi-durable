@@ -1,0 +1,201 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "be513f62-e8ba-40f1-8fde-2940344fb787",
+  "prevIds": [
+    "9ca4e319-1c19-49fe-9ad6-b6eb7f7c4a57"
+  ],
+  "footprints": [
+    {
+      "statementType": "recreate_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "central_pi_documents",
+        "kind"
+      ],
+      "writes": [
+        "s|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.kind",
+        "e|col|public.central_pi_documents.kind"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public"
+      ],
+      "sqlHash": "c81ee3ee067ddaeb"
+    },
+    {
+      "statementType": "recreate_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "central_pi_documents",
+        "key_value"
+      ],
+      "writes": [
+        "s|col|public.central_pi_documents.key_value",
+        "n|col|public.central_pi_documents.key_value",
+        "e|col|public.central_pi_documents.key_value"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public"
+      ],
+      "sqlHash": "5474841443772626"
+    },
+    {
+      "statementType": "recreate_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "central_pi_tasks",
+        "kind"
+      ],
+      "writes": [
+        "s|col|public.central_pi_tasks.kind",
+        "n|col|public.central_pi_tasks.kind",
+        "e|col|public.central_pi_tasks.kind"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public"
+      ],
+      "sqlHash": "15e107ea384fec9e"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_current_address_idx"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_current_address_idx",
+        "n|idx|public.central_pi_documents_current_address_idx",
+        "e|idx|public.central_pi_documents_current_address_idx",
+        "n|rel|public.central_pi_documents_current_address_idx"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.family",
+        "n|col|public.central_pi_documents.key_value"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_address_idx"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_address_idx",
+        "n|idx|public.central_pi_documents_address_idx",
+        "e|idx|public.central_pi_documents_address_idx",
+        "n|rel|public.central_pi_documents_address_idx"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.family",
+        "n|col|public.central_pi_documents.key_value",
+        "n|col|public.central_pi_documents.created_at",
+        "n|col|public.central_pi_documents.retired_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_documents",
+        "central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "n|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "e|idx|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index",
+        "n|rel|public.central_pi_documents_instance_id_scope_kind_owner_id_kind_document_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_documents",
+        "n|sch|public",
+        "n|col|public.central_pi_documents.instance_id",
+        "n|col|public.central_pi_documents.scope_kind",
+        "n|col|public.central_pi_documents.owner_id",
+        "n|col|public.central_pi_documents.kind",
+        "n|col|public.central_pi_documents.document_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "central_pi_tasks",
+        "central_pi_tasks_instance_id_kind_task_id_index"
+      ],
+      "writes": [
+        "s|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "n|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "e|idx|public.central_pi_tasks_instance_id_kind_task_id_index",
+        "n|rel|public.central_pi_tasks_instance_id_kind_task_id_index"
+      ],
+      "reads": [
+        "n|tbl|public.central_pi_tasks",
+        "n|sch|public",
+        "n|col|public.central_pi_tasks.instance_id",
+        "n|col|public.central_pi_tasks.kind",
+        "n|col|public.central_pi_tasks.task_id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"central_pi_documents\",\"kind\"]",
+      "set": {
+        "type": "jsonb",
+        "generated": {
+          "as": "\"record\" -> 'kind'",
+          "type": "stored"
+        }
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"central_pi_documents\",\"key_value\"]",
+      "set": {
+        "type": "jsonb",
+        "generated": {
+          "as": "coalesce(\"record\" -> 'key', '\"\"'::jsonb)",
+          "type": "stored"
+        }
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"central_pi_tasks\",\"kind\"]",
+      "set": {
+        "type": "jsonb",
+        "generated": {
+          "as": "\"record\" -> 'kind'",
+          "type": "stored"
+        }
+      }
+    }
+  ]
+}

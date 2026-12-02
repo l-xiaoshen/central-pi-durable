@@ -1,7 +1,8 @@
 import type { JsonValue } from '@earendil-works/chord/json'
 import type { TaskRecord } from '@earendil-works/pi-durable'
 import { sql } from 'drizzle-orm'
-import { bigint, boolean, index, jsonb, pgTable, primaryKey, text } from 'drizzle-orm/pg-core'
+import { bigint, boolean, index, pgTable, primaryKey, text } from 'drizzle-orm/pg-core'
+import { indexedRecord, indexedString } from './indexed_strings.js'
 
 type StoredTask = TaskRecord<JsonValue, JsonValue, JsonValue>
 
@@ -16,8 +17,8 @@ export function createCentralPiTasks<const TPrefix extends string>(prefix: TPref
       conversation_id: bigint('conversation_id', { mode: 'number' })
         .generatedAlwaysAs(sql`("record" ->> 'conversationId')::bigint`)
         .notNull(),
-      kind: text('kind')
-        .generatedAlwaysAs(sql`"record" ->> 'kind'`)
+      kind: indexedString('kind')
+        .generatedAlwaysAs(sql`"record" -> 'kind'`)
         .notNull(),
       status: text('status')
         .$type<StoredTask['state']['status']>()
@@ -29,7 +30,7 @@ export function createCentralPiTasks<const TPrefix extends string>(prefix: TPref
       background: boolean('background')
         .generatedAlwaysAs(sql`("record" ->> 'background')::boolean`)
         .notNull(),
-      record: jsonb('record').$type<StoredTask>().notNull()
+      record: indexedRecord('record').$type<StoredTask>().notNull()
     },
     (table) => {
       return [

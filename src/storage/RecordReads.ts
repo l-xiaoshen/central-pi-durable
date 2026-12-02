@@ -13,7 +13,7 @@ import type {
   TaskRecord
 } from '@earendil-works/pi-durable'
 import { and, eq } from 'drizzle-orm'
-import { matchesStoredText, type CentralExecutor, type StorageSchemas } from '../database.js'
+import type { CentralExecutor, StorageSchemas } from '../database.js'
 import { page, scanOrder, scanPredicate, scanStart } from './scan.js'
 
 type StoredTask = TaskRecord<JsonValue, JsonValue, JsonValue>
@@ -83,7 +83,7 @@ export class RecordReads {
       clauses.push(eq(tasks.conversation_id, query.conversationId))
     }
     if (query.kind !== undefined) {
-      clauses.push(matchesStoredText(tasks.kind, query.kind))
+      clauses.push(eq(tasks.kind, query.kind))
     }
     if (query.status !== undefined) {
       clauses.push(eq(tasks.status, query.status))

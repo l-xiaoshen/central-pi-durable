@@ -88,18 +88,24 @@ it('round-trips submission request IDs across reads, lookups, and replacements',
   await storage.close(context)
 })
 
-it('keeps a document with a literal replacement character distinct in lookups', async () => {
+it('round-trips NUL and lone surrogates in document keys alongside their literal spellings', async () => {
   const storage = new CentralStorage(database, crypto.randomUUID())
   const context = BACKGROUND_CONTEXT
-  const id = await storage.mintId<DocumentId>()
-  const address = { scope: { kind: 'session' }, kind: 'draft', key: '�' } as const
-  const result = await storage.commit(
-    [[{ type: 'document.create', record: { id, ...address }, content: { kind: 'base', version: 1, value: {} } }]],
-    () => {},
-    context
-  )
-  expect(result.stored).toBe(1)
-  expect((await storage.findDocument(address, 'current', context))?.id).toBe(id)
-  expect(await storage.findDocument({ ...address, key: '\ud800' }, 'current', context)).toBeUndefined()
+  const keys = ['�', '\ud800', '\udc00', '\0', '\\u0000', '{"escaped":"test"}', '', '😀']
+  const documents = []
+  for (const key of keys) {
+    const id = await storage.mintId<DocumentId>()
+    documents.push({ id, kind: 'draft\0', scope: { kind: 'session' } as const, key })
+  }
+  const writes = documents.map((record) => ({
+    type: 'document.create' as const,
+    record,
+    content: { kind: 'base' as const, version: 1, value: {} }
+  }))
+  expect(await storage.commit([writes], () => {}, context)).toEqual({ kind: 'stored', stored: 1 })
+  for (const record of documents) {
+    expect(await storage.findDocument(record, 'current', context)).toMatchObject(record)
+    expect((await storage.document(record.id, 'current', context))?.record).toMatchObject(record)
+  }
   await storage.close(context)
 })

@@ -27,6 +27,20 @@ export const {
 Include that file in your Drizzle Kit `schema` paths. Generate and apply your
 application's migration before opening the first harness.
 
+## Upgrading to 0.5.0
+
+Stop writable harnesses and generate a migration from the new schema. If
+Drizzle Kit reports an older snapshot format, run `drizzle-kit up` first.
+Apply the migration before reopening the harnesses. It rebuilds the generated
+`tasks.kind`, `documents.kind`, and `documents.key_value` columns and their
+indexes from the existing JSONB records. Keep `NOT NULL` on all three columns
+when reviewing the generated SQL.
+
+Drizzle exposes each indexed value as a JavaScript string. In raw SQL these
+columns now contain JSONB. For example, filter an ordinary task kind with
+`kind = to_jsonb('research'::text)`. Strings containing NUL or lone surrogates
+use a JSON object whose `escaped` field contains the JSON-encoded string.
+
 ## Open a harness
 
 Pass your application's Drizzle database to `centralDB`. For a writable harness,
@@ -80,6 +94,9 @@ Each instance reserves 42 record IDs at a time. Unused IDs stay reserved across
 restarts, so gaps are normal. To change the reservation size, pass
 `{ idSlotSize: 100 }` as the third argument to `CentralStorage`.
 
-A commit processes batches in order. If a batch is refused, earlier accepted
-batches are committed. A database error rolls back the transaction. Storage
-acknowledges each accepted batch after commit. [Commit validation](validation.md)
+A commit processes batches in order and returns `{ kind: 'stored', stored }`
+when all batches succeed. If a batch is refused, the result is
+`{ kind: 'refused', stored, refused }`, where `stored` counts the earlier
+batches that committed and `refused` gives the reason. Storage acknowledges
+each accepted batch after commit. A database error rolls back the transaction.
+[Commit validation](validation.md)

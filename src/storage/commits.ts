@@ -21,7 +21,7 @@ export async function commit<TPrefix extends string>(
   observeId: (id: number) => void
 ): Promise<CommitResult> {
   if (batches.length === 0) {
-    return { stored: 0 }
+    return { kind: 'stored', stored: 0 }
   }
   const { receipts, refused } = await database.db.transaction(async (tx) => {
     const receipts: { seq: Seq; highestId: number }[] = []
@@ -42,9 +42,9 @@ export async function commit<TPrefix extends string>(
   }
   receipts.forEach(({ seq }, index) => receive(index, seq))
   if (refused !== undefined) {
-    return { stored: receipts.length, refused }
+    return { kind: 'refused', stored: receipts.length, refused }
   }
-  return { stored: receipts.length }
+  return { kind: 'stored', stored: receipts.length }
 }
 
 /** Read, derive validated SQL, and store one batch against earlier batches' writes. */

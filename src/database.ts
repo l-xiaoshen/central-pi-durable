@@ -1,4 +1,3 @@
-import { eq, sql, type AnyColumn } from 'drizzle-orm'
 import type { PgQueryResultHKT } from 'drizzle-orm/pg-core'
 import type { PgAsyncDatabase } from 'drizzle-orm/pg-core/async'
 import { createCentralPiCommitSequence } from './schema/sequences.js'
@@ -35,15 +34,3 @@ export type CentralDatabase<TPrefix extends string = string> = {
 }
 
 export type StorageSchemas = CentralDatabase['schemas']
-
-export function isWellFormedTextWithoutNul(value: string): boolean {
-  return value.isWellFormed() && !value.includes('\0')
-}
-
-/** A value PostgreSQL cannot store cannot match, even if the driver would replace it with U+FFFD. */
-export function matchesStoredText(column: AnyColumn<{ data: string }>, value: string) {
-  if (!isWellFormedTextWithoutNul(value)) {
-    return sql`false`
-  }
-  return eq(column, value)
-}

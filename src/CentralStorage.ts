@@ -19,7 +19,8 @@ import type {
   TaskId,
   TaskQuery
 } from '@earendil-works/pi-durable'
-import { isWellFormedTextWithoutNul, type CentralDatabase } from './database.js'
+import type { CentralDatabase } from './database.js'
+import { isWellFormedTextWithoutNul } from './schema/indexed_strings.js'
 import { commit } from './storage/commits.js'
 import { DocumentReads } from './storage/DocumentReads.js'
 import { EntryReads } from './storage/EntryReads.js'

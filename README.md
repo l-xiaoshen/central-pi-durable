@@ -14,9 +14,9 @@ Install the adapter and its compatible peer dependencies. The examples below
 use the `pg` driver:
 
 ```sh
-npm install central-pi-durable @earendil-works/pi-durable@1.6.0 \
-  @earendil-works/chord@1.6.0 drizzle-orm@1.0.0-rc.5 pg
-npm install --save-dev drizzle-kit@1.0.0-rc.5 @types/pg
+npm install central-pi-durable @earendil-works/pi-durable@1.7.0 \
+  @earendil-works/chord@1.7.0 drizzle-orm@1.0.0-rc.6 pg
+npm install --save-dev drizzle-kit@1.0.0-rc.6 @types/pg
 ```
 
 You can also use another asynchronous Drizzle PostgreSQL driver that supports
@@ -54,6 +54,9 @@ npx drizzle-kit migrate
 
 The tables must exist before you open the first harness. The adapter uses your
 application's migrations to manage them.
+
+When upgrading to 0.5.0, migrate the task and document indexes before opening
+a harness with the new adapter. See the [upgrade notes](docs/storage.md#upgrading-to-050).
 
 ## Open a harness
 
@@ -95,8 +98,9 @@ prefix, use the same value in `createCentralPiSchemas(prefix)` and
 `centralDB(db, prefix)` when creating and reopening storage. See
 [schema setup](docs/storage.md#schema-setup) for details.
 
-Instance IDs, task and document kinds, and document family keys must be
-well-formed Unicode strings without NUL characters.
+Instance IDs must be well-formed Unicode strings without NUL characters.
+Task kinds, document kinds, family keys, and submission request IDs preserve
+all UTF-16 code units, including NUL and lone surrogates.
 
 See the [storage guide](docs/storage.md) for querying records with Drizzle,
 relations, document history, and ID allocation.
