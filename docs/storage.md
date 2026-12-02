@@ -27,19 +27,10 @@ export const {
 Include that file in your Drizzle Kit `schema` paths. Generate and apply your
 application's migration before opening the first harness.
 
-## Upgrading to 0.5.0
-
-Stop writable harnesses and generate a migration from the new schema. If
-Drizzle Kit reports an older snapshot format, run `drizzle-kit up` first.
-Apply the migration before reopening the harnesses. It rebuilds the generated
-`tasks.kind`, `documents.kind`, and `documents.key_value` columns and their
-indexes from the existing JSONB records. Keep `NOT NULL` on all three columns
-when reviewing the generated SQL.
-
-Drizzle exposes each indexed value as a JavaScript string. In raw SQL these
-columns now contain JSONB. For example, filter an ordinary task kind with
-`kind = to_jsonb('research'::text)`. Strings containing NUL or lone surrogates
-use a JSON object whose `escaped` field contains the JSON-encoded string.
+PostgreSQL stores instance IDs, task kinds, document kinds, and document family
+keys as text. These values must be well-formed Unicode strings without NUL
+characters. Submission request IDs are stored as bytes and preserve every
+UTF-16 code unit.
 
 ## Open a harness
 

@@ -13,7 +13,6 @@ import {
   text,
   uniqueIndex
 } from 'drizzle-orm/pg-core'
-import { indexedRecord, indexedString } from './indexed_strings.js'
 
 export function createCentralPiDocuments<const TPrefix extends string>(prefix: TPrefix) {
   return pgTable(
@@ -23,14 +22,14 @@ export function createCentralPiDocuments<const TPrefix extends string>(prefix: T
       document_id: bigint('document_id', { mode: 'number' })
         .generatedAlwaysAs(sql`("record" ->> 'id')::bigint`)
         .notNull(),
-      kind: indexedString('kind')
-        .generatedAlwaysAs(sql`"record" -> 'kind'`)
+      kind: text('kind')
+        .generatedAlwaysAs(sql`"record" ->> 'kind'`)
         .notNull(),
       family: boolean('family')
         .generatedAlwaysAs(sql`"record" ? 'key'`)
         .notNull(),
-      key_value: indexedString('key_value')
-        .generatedAlwaysAs(sql`coalesce("record" -> 'key', '""'::jsonb)`)
+      key_value: text('key_value')
+        .generatedAlwaysAs(sql`coalesce("record" ->> 'key', '')`)
         .notNull(),
       scope_kind: text('scope_kind')
         .$type<DocumentRecord['scope']['kind']>()
@@ -49,7 +48,7 @@ export function createCentralPiDocuments<const TPrefix extends string>(prefix: T
         .generatedAlwaysAs(sql`("record" ->> 'createdAt')::bigint`)
         .notNull(),
       retired_at: bigint('retired_at', { mode: 'number' }).generatedAlwaysAs(sql`("record" ->> 'retiredAt')::bigint`),
-      record: indexedRecord('record').$type<DocumentRecord>().notNull()
+      record: jsonb('record').$type<DocumentRecord>().notNull()
     },
     (table) => {
       return [

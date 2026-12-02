@@ -13,7 +13,7 @@ import {
   type StoredDocument
 } from '@earendil-works/pi-durable'
 import { and, asc, desc, eq, gte, lte, sql, type SQL } from 'drizzle-orm'
-import type { CentralExecutor, StorageSchemas } from '../database.js'
+import { matchesStoredText, type CentralExecutor, type StorageSchemas } from '../database.js'
 import {
   documentAddressFilter,
   documentLifetimeFilter,
@@ -122,7 +122,7 @@ export class DocumentReads {
       scanPredicate(documents.document_id, start)
     ]
     if (query.kind !== undefined) {
-      clauses.push(eq(documents.kind, query.kind))
+      clauses.push(matchesStoredText(documents.kind, query.kind))
     }
     clauses.push(documentLifetimeFilter(documents, query.at))
     const rows = await this.db

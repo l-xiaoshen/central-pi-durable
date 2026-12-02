@@ -6,8 +6,10 @@ import {
   StorageRequestError,
   type Cursor,
   type DocumentId,
+  type StorageWrite,
   type SubmissionId,
-  type SubmissionRecord
+  type SubmissionRecord,
+  type TaskId
 } from '@earendil-works/pi-durable'
 import { registerStorageConformance } from '@earendil-works/pi-durable/testing'
 import { PGlite } from '@electric-sql/pglite'
@@ -25,7 +27,19 @@ beforeAll(async () => {
 
 afterAll(() => client.close())
 
-registerStorageConformance({ describe, expect, it }, 'CentralStorage on PGlite', async (use) => {
+function registerPostgresCase(name: string, run: () => Promise<void>) {
+  if (name === 'keeps indexed string identities lossless') {
+    it('rejects the lone-surrogate task kind from the upstream indexed-string case', async () => {
+      await expect(run()).rejects.toMatchObject({
+        cause: { code: '22P02', detail: expect.stringContaining('surrogate') }
+      })
+    })
+    return
+  }
+  it(name, run)
+}
+
+registerStorageConformance({ describe, expect, it: registerPostgresCase }, 'CentralStorage on PGlite', async (use) => {
   const storage = new CentralStorage(database, crypto.randomUUID())
   try {
     await use(storage)
@@ -88,24 +102,56 @@ it('round-trips submission request IDs across reads, lookups, and replacements',
   await storage.close(context)
 })
 
-it('round-trips NUL and lone surrogates in document keys alongside their literal spellings', async () => {
+it('keeps a document with a literal replacement character distinct in lookups', async () => {
   const storage = new CentralStorage(database, crypto.randomUUID())
   const context = BACKGROUND_CONTEXT
-  const keys = ['�', '\ud800', '\udc00', '\0', '\\u0000', '{"escaped":"test"}', '', '😀']
-  const documents = []
-  for (const key of keys) {
-    const id = await storage.mintId<DocumentId>()
-    documents.push({ id, kind: 'draft\0', scope: { kind: 'session' } as const, key })
-  }
-  const writes = documents.map((record) => ({
-    type: 'document.create' as const,
-    record,
-    content: { kind: 'base' as const, version: 1, value: {} }
-  }))
-  expect(await storage.commit([writes], () => {}, context)).toEqual({ kind: 'stored', stored: 1 })
-  for (const record of documents) {
-    expect(await storage.findDocument(record, 'current', context)).toMatchObject(record)
-    expect((await storage.document(record.id, 'current', context))?.record).toMatchObject(record)
-  }
+  const id = await storage.mintId<DocumentId>()
+  const address = { scope: { kind: 'session' }, kind: 'draft', key: '�' } as const
+  const result = await storage.commit(
+    [[{ type: 'document.create', record: { id, ...address }, content: { kind: 'base', version: 1, value: {} } }]],
+    () => {},
+    context
+  )
+  expect(result.stored).toBe(1)
+  expect((await storage.findDocument(address, 'current', context))?.id).toBe(id)
+  expect(await storage.findDocument({ ...address, key: '\ud800' }, 'current', context)).toBeUndefined()
   await storage.close(context)
+})
+
+it.each([
+  ['NUL', '\0', '22P05'],
+  ['a lone surrogate', '\ud800', '22P02']
+])('rejects %s in task kinds, document kinds, and family keys', async (_label, invalid, code) => {
+  const context = BACKGROUND_CONTEXT
+  const storage = new CentralStorage(database, crypto.randomUUID())
+  const taskId = await storage.mintId<TaskId<null>>()
+  const documentId = await storage.mintId<DocumentId>()
+  const address = { scope: { kind: 'session' } as const, kind: 'draft', key: 'valid' }
+  const content = { kind: 'base' as const, version: 1, value: {} }
+  const writes: StorageWrite[] = [
+    {
+      type: 'task',
+      value: {
+        id: taskId,
+        conversationId: ROOT_CONVERSATION_ID,
+        kind: invalid,
+        version: 1,
+        input: {},
+        state: { status: 'pending', checkpoint: {} },
+        background: false,
+        abortRequested: false
+      }
+    },
+    { type: 'document.create', record: { id: documentId, ...address, kind: invalid }, content },
+    { type: 'document.create', record: { id: documentId, ...address, key: invalid }, content }
+  ]
+  try {
+    for (const write of writes) {
+      await expect(storage.commit([[write]], () => {}, context)).rejects.toMatchObject({ cause: { code } })
+    }
+    expect(await storage.task(taskId, context)).toBeUndefined()
+    expect(await storage.document(documentId, 'current', context)).toBeUndefined()
+  } finally {
+    await storage.close(context)
+  }
 })

@@ -55,9 +55,6 @@ npx drizzle-kit migrate
 The tables must exist before you open the first harness. The adapter uses your
 application's migrations to manage them.
 
-When upgrading to 0.5.0, migrate the task and document indexes before opening
-a harness with the new adapter. See the [upgrade notes](docs/storage.md#upgrading-to-050).
-
 ## Open a harness
 
 Pass your Drizzle database and a stable instance ID to the adapter:
@@ -98,9 +95,8 @@ prefix, use the same value in `createCentralPiSchemas(prefix)` and
 `centralDB(db, prefix)` when creating and reopening storage. See
 [schema setup](docs/storage.md#schema-setup) for details.
 
-Instance IDs must be well-formed Unicode strings without NUL characters.
-Task kinds, document kinds, family keys, and submission request IDs preserve
-all UTF-16 code units, including NUL and lone surrogates.
+Instance IDs, task and document kinds, and document family keys must be
+well-formed Unicode strings without NUL characters.
 
 See the [storage guide](docs/storage.md) for querying records with Drizzle,
 relations, document history, and ID allocation.

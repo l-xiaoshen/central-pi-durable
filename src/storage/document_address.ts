@@ -1,6 +1,6 @@
 import type { DocumentAddress, DocumentCreate, DocumentPoint, DocumentRecord } from '@earendil-works/pi-durable'
 import { and, eq, gt, isNull, lte, or } from 'drizzle-orm'
-import type { StorageSchemas } from '../database.js'
+import { matchesStoredText, type StorageSchemas } from '../database.js'
 
 export function scopeColumns(scope: DocumentRecord['scope']) {
   if (scope.kind === 'session') {
@@ -38,11 +38,11 @@ export function documentAddressFilter(
 ) {
   const parts = addressParts(address)
   return and(
-    eq(documents.kind, parts.kind),
+    matchesStoredText(documents.kind, parts.kind),
     eq(documents.scope_kind, parts.scopeKind),
     eq(documents.owner_id, parts.ownerId),
     eq(documents.family, parts.family),
-    eq(documents.key_value, parts.keyValue)
+    matchesStoredText(documents.key_value, parts.keyValue)
   )!
 }
 
