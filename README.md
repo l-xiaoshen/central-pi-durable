@@ -10,21 +10,14 @@ multiple harnesses can share the same tables.
 
 Requires PostgreSQL 18 or later and Node.js 22.19+ or Bun. This package uses ESM.
 
-Install the adapter and its compatible peer dependencies. The examples below
-use the `pg` driver:
-
 ```sh
-npm install central-pi-durable @earendil-works/pi-durable@1.7.0 \
-  @earendil-works/chord@1.7.0 drizzle-orm@1.0.0-rc.6 pg
-npm install --save-dev drizzle-kit@1.0.0-rc.6 @types/pg
+npm install central-pi-durable
 ```
 
-You can also use another asynchronous Drizzle PostgreSQL driver that supports
-transactions.
+## Schema exports
 
-## Create the database tables
-
-Create a schema file, such as `database/pi-schema.ts`:
+Re-export the adapter's tables, sequence, and enums from your application's
+Drizzle schema module.
 
 ```ts
 import { createCentralPiSchemas } from 'central-pi-durable/schema'
@@ -44,45 +37,24 @@ export const {
 } = createCentralPiSchemas().schemas
 ```
 
-Include this file in your Drizzle Kit configuration's `schema` paths, then
-generate and apply a migration:
-
-```sh
-npx drizzle-kit generate
-npx drizzle-kit migrate
-```
-
-The tables must exist before you open the first harness. The adapter uses your
-application's migrations to manage them.
+Use these exports in your Drizzle queries and include the module in Drizzle
+Kit's `schema` paths for migrations.
 
 ## Open a harness
 
-Pass your Drizzle database and a stable instance ID to the adapter:
+Pass your existing Drizzle PostgreSQL database (`db`) and a stable instance ID
+to the adapter. The connection must support transactions.
 
 ```ts
 import { Harness } from '@earendil-works/pi-durable'
 import { centralDB, CentralStorage } from 'central-pi-durable'
-import { drizzle } from 'drizzle-orm/node-postgres'
 
-const db = drizzle({ connection: connectionString })
 const storage = new CentralStorage(centralDB(db), 'research')
 const harness = await Harness.open(storage, { models, registry, env }, context)
 ```
 
-`connectionString`, `models`, `registry`, `env`, and `context` come from your
-application's Pi Durable setup. Use a database connection on which the adapter
-can start and commit its own transactions.
-
-When shutting down, finish pending work and close the harness before closing
-the database client:
-
-```ts
-await harness.close(context)
-await db.$client.end()
-```
-
-The database client belongs to your application; closing a harness leaves it
-open for other users of the connection pool.
+When shutting down, finish pending work and call `await harness.close(context)`
+before closing your database client.
 
 ## Reopen an existing harness
 
