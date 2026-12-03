@@ -27,19 +27,7 @@ beforeAll(async () => {
 
 afterAll(() => client.close())
 
-function registerPostgresCase(name: string, run: () => Promise<void>) {
-  if (name === 'keeps indexed string identities lossless') {
-    it('rejects the lone-surrogate task kind from the upstream indexed-string case', async () => {
-      await expect(run()).rejects.toMatchObject({
-        cause: { code: '22P02', detail: expect.stringContaining('surrogate') }
-      })
-    })
-    return
-  }
-  it(name, run)
-}
-
-registerStorageConformance({ describe, expect, it: registerPostgresCase }, 'CentralStorage on PGlite', async (use) => {
+registerStorageConformance({ describe, expect, it }, 'CentralStorage on PGlite', async (use) => {
   const storage = new CentralStorage(database, crypto.randomUUID())
   try {
     await use(storage)
@@ -78,7 +66,7 @@ it('round-trips submission request IDs across reads, lookups, and replacements',
   const context = BACKGROUND_CONTEXT
   const conversationId = ROOT_CONVERSATION_ID
   const records: (SubmissionRecord & { requestId: string })[] = []
-  for (const requestId of ['\ud800', '\ud801', '', '\u0000', '😀']) {
+  for (const requestId of ['request-1', '请求', '😀', '�', '\\u0000']) {
     const id = await storage.mintId<SubmissionId>()
     records.push({ id, conversationId, requestId, type: 'input', status: 'queued' })
   }
@@ -94,6 +82,7 @@ it('round-trips submission request IDs across reads, lookups, and replacements',
     expect(await storage.submissionByRequest(conversationId, record.requestId, context)).toEqual(record)
   }
   expect((await storage.scanSubmissions({ conversationId }, 10, undefined, context)).items).toEqual(records)
+  expect(await storage.submissionByRequest(conversationId, '\ud800', context)).toBeUndefined()
 
   const { requestId, ...replacement } = records[0]!
   await storage.commit([[{ type: 'submission', value: replacement }]], () => {}, context)

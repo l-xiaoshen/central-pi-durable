@@ -143,7 +143,7 @@ export class RecordReads {
         and(
           eq(submissions.instance_id, this.instanceId),
           eq(submissions.conversation_id, conversationId),
-          eq(submissions.request_id, requestId)
+          matchesStoredText(submissions.request_id, requestId)
         )
       )
       .limit(1)

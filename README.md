@@ -67,8 +67,9 @@ prefix, use the same value in `createCentralPiSchemas(prefix)` and
 `centralDB(db, prefix)` when creating and reopening storage. See
 [schema setup](docs/storage.md#schema-setup) for details.
 
-Instance IDs, task and document kinds, and document family keys must be
-well-formed Unicode strings without NUL characters.
+Instance IDs, task and document kinds, document family keys, and submission
+request IDs must be well-formed Unicode strings without NUL characters.
+Family keys and request IDs must also be nonempty when present.
 
 See the [storage guide](docs/storage.md) for querying records with Drizzle,
 relations, document history, and ID allocation.

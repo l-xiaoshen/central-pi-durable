@@ -24,13 +24,15 @@ export const {
 } = createCentralPiSchemas().schemas
 ```
 
-Include that file in your Drizzle Kit `schema` paths. Generate and apply your
-application's migration before opening the first harness.
+Include that file in your Drizzle Kit `schema` paths. Your application manages
+schema migrations. In 0.6.0, `submissions.request_id` uses PostgreSQL `text`.
+Earlier versions stored request IDs as UTF-16LE bytes in a `bytea` column.
 
-PostgreSQL stores instance IDs, task kinds, document kinds, and document family
-keys as text. These values must be well-formed Unicode strings without NUL
-characters. Submission request IDs are stored as bytes and preserve every
-UTF-16 code unit.
+Instance IDs, task and document kinds, document family keys, and submission
+request IDs must be well-formed Unicode strings without NUL characters.
+Pi Durable requires nonempty family keys and request IDs when present.
+It replaces lone surrogates in family keys with U+FFFD before storage and
+lookup.
 
 ## Open a harness
 
@@ -46,9 +48,9 @@ const harness = await Harness.open(storage, { models, registry, env }, context)
 ```
 
 The instance ID (`research`) identifies one harness's records. Give each independent
-harness its own ID and reuse it on reopen. An ID must be well-formed Unicode
-without NUL. Open only one writable harness per instance. Finish pending work
-and call `await harness.close(context)` before closing the database client.
+harness its own ID and reuse it on reopen. Open only one writable harness per
+instance. Finish pending work and call `await harness.close(context)` before
+closing the database client.
 
 The table prefix defaults to `central_pi`. For a separate set of tables, pass the
 same prefix to `createCentralPiSchemas(prefix)` and `centralDB(db, prefix)`, and

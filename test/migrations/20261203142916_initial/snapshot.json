@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "9ca4e319-1c19-49fe-9ad6-b6eb7f7c4a57",
+  "id": "a5cfa1b4-c0a2-44f0-bae2-a001d5f43b8d",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -1201,7 +1201,7 @@
       "schema": "public",
       "table": "central_pi_submissions",
       "name": "request_id",
-      "type": "bytea",
+      "type": "text",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,

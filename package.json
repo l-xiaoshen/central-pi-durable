@@ -1,6 +1,6 @@
 {
   "name": "central-pi-durable",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "PostgreSQL storage for Pi Durable with prefixed Drizzle schemas and grouped commits",
   "license": "MIT",
   "type": "module",
@@ -43,13 +43,13 @@
     "prepack": "npm run check && npm run build"
   },
   "peerDependencies": {
-    "@earendil-works/chord": "1.7.0",
-    "@earendil-works/pi-durable": "1.7.0",
+    "@earendil-works/chord": "1.8.0",
+    "@earendil-works/pi-durable": "1.8.0",
     "drizzle-orm": "1.0.0-rc.6"
   },
   "devDependencies": {
-    "@earendil-works/chord": "1.7.0",
-    "@earendil-works/pi-durable": "1.7.0",
+    "@earendil-works/chord": "1.8.0",
+    "@earendil-works/pi-durable": "1.8.0",
     "@electric-sql/pglite": "0.6.1",
     "@types/bun": "1.4.5",
     "drizzle-kit": "1.0.0-rc.6",

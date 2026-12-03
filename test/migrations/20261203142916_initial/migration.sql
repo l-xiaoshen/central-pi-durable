@@ -64,7 +64,7 @@ CREATE TABLE "central_pi_submissions" (
 	"instance_id" text,
 	"submission_id" bigint GENERATED ALWAYS AS (("record" ->> 'id')::bigint) STORED,
 	"conversation_id" bigint GENERATED ALWAYS AS (("record" ->> 'conversationId')::bigint) STORED NOT NULL,
-	"request_id" bytea,
+	"request_id" text,
 	"status" text GENERATED ALWAYS AS ("record" ->> 'status') STORED NOT NULL,
 	"record" jsonb NOT NULL,
 	CONSTRAINT "central_pi_submissions_pkey" PRIMARY KEY("instance_id","submission_id")
