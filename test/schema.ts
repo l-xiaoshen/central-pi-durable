@@ -9,7 +9,6 @@ export const {
   central_pi_submissions,
   central_pi_documents,
   central_pi_document_revisions,
-  central_pi_commit_seq,
   central_pi_record_type,
   central_pi_document_revision_kind
 } = createCentralPiSchemas().schemas

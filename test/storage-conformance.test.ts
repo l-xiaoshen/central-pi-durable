@@ -11,7 +11,7 @@ import {
   type SubmissionRecord,
   type TaskId
 } from '@earendil-works/pi-durable'
-import { registerStorageConformance } from '@earendil-works/pi-durable/testing'
+import { commitWrites, registerStorageConformance } from '@earendil-works/pi-durable/testing'
 import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { migrate } from 'drizzle-orm/pglite/migrator'
@@ -34,6 +34,59 @@ registerStorageConformance({ describe, expect, it }, 'CentralStorage on PGlite',
   } finally {
     await storage.close(BACKGROUND_CONTEXT)
   }
+})
+
+it('reserves independent record and commit slots per instance across batches and reopens', async () => {
+  const context = BACKGROUND_CONTEXT
+  const instance = crypto.randomUUID()
+  const options = { idSlotSize: 2 }
+  const first = new CentralStorage(database, instance, options)
+  const second = new CentralStorage(database, crypto.randomUUID(), options)
+  const root = { type: 'conversation', value: { id: ROOT_CONVERSATION_ID } } as const
+  const id = await first.mintId<SubmissionId>()
+  const write: StorageWrite = {
+    type: 'submission',
+    value: { id, conversationId: ROOT_CONVERSATION_ID, type: 'input', status: 'queued' }
+  }
+  const receipts: number[] = []
+  await first.commit([[root], [write], [write]], (_, seq) => receipts.push(seq), context)
+  expect(receipts).toEqual([1, 2, 3])
+  expect<number>(await commitWrites(second, [root], context)).toBe(1)
+  expect<number>(id).toBe(2)
+  expect<number>(await first.mintId()).toBe(3)
+  await first.close(context)
+  await second.close(context)
+
+  const reopened = new CentralStorage(database, instance, options)
+  expect<number>(await commitWrites(reopened, [write], context)).toBe(5)
+  expect<number>(await reopened.mintId()).toBe(4)
+  await reopened.close(context)
+})
+
+it('discards a rolled-back commit slot before the next queued commit', async () => {
+  const context = BACKGROUND_CONTEXT
+  const instance = crypto.randomUUID()
+  const storage = new CentralStorage(database, instance)
+  const root = { type: 'conversation', value: { id: ROOT_CONVERSATION_ID } } as const
+  const id = await storage.mintId<DocumentId>()
+  const document = {
+    type: 'document.create',
+    record: { id, scope: { kind: 'session' }, kind: 'draft', key: 'invalid\0' },
+    content: { kind: 'base', version: 1, value: {} }
+  } as const
+  const receipts: number[] = []
+  const failed = storage.commit([[root], [document]], (_, seq) => receipts.push(seq), context)
+  const queued = commitWrites(storage, [root], context)
+  const closing = storage.close(context)
+  await expect(failed).rejects.toMatchObject({ cause: { code: '22P05' } })
+  expect(receipts).toEqual([])
+  await closing
+  const accepted = await queued
+
+  const reopened = new CentralStorage(database, instance)
+  const valid = { ...document, record: { ...document.record, key: 'valid' } }
+  expect(await commitWrites(reopened, [valid], context)).toBeGreaterThan(accepted)
+  await reopened.close(context)
 })
 
 it('isolates Unicode instance IDs and rejects IDs PostgreSQL cannot store', async () => {

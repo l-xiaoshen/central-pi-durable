@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "a5cfa1b4-c0a2-44f0-bae2-a001d5f43b8d",
+  "id": "7d6ffff7-da24-491f-addd-90e398aee043",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -36,23 +36,6 @@
         "n|enum|public.central_pi_record_type",
         "e|enum|public.central_pi_record_type",
         "n|type|public.central_pi_record_type"
-      ],
-      "reads": [
-        "n|sch|public"
-      ]
-    },
-    {
-      "statementType": "create_sequence",
-      "statementTarget": [
-        "sequence",
-        "public",
-        "central_pi_commit_seq"
-      ],
-      "writes": [
-        "s|seq|public.central_pi_commit_seq",
-        "n|seq|public.central_pi_commit_seq",
-        "e|seq|public.central_pi_commit_seq",
-        "n|rel|public.central_pi_commit_seq"
       ],
       "reads": [
         "n|sch|public"
@@ -1103,6 +1086,19 @@
     {
       "schema": "public",
       "table": "central_pi_id_counters",
+      "name": "counter",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'record'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "central_pi_id_counters",
       "name": "reserved_through",
       "type": "bigint",
       "typeSchema": null,
@@ -2089,6 +2085,17 @@
     },
     {
       "schema": "public",
+      "table": "central_pi_id_counters",
+      "name": "central_pi_id_counters_pkey",
+      "columns": [
+        "instance_id",
+        "counter"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
       "table": "central_pi_record_ids",
       "name": "central_pi_record_ids_pkey",
       "columns": [
@@ -2119,27 +2126,6 @@
       ],
       "nameExplicit": false,
       "entityType": "pks"
-    },
-    {
-      "schema": "public",
-      "table": "central_pi_id_counters",
-      "name": "central_pi_id_counters_pkey",
-      "columns": [
-        "instance_id"
-      ],
-      "nameExplicit": false,
-      "entityType": "pks"
-    },
-    {
-      "schema": "public",
-      "name": "central_pi_commit_seq",
-      "incrementBy": "1",
-      "minValue": "1",
-      "maxValue": "9007199254740991",
-      "startWith": "1",
-      "cacheSize": 1,
-      "cycle": false,
-      "entityType": "sequences"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "name": "central-pi-durable",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "PostgreSQL storage for Pi Durable with prefixed Drizzle schemas and grouped commits",
   "license": "MIT",
   "type": "module",

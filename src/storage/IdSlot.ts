@@ -1,6 +1,8 @@
 import { eq, lt, max, sql } from 'drizzle-orm'
 import type { CentralExecutor, StorageSchemas } from '../database.js'
 
+export type Counter = StorageSchemas['id_counters']['$inferSelect']['counter']
+
 function highestStoredId(db: CentralExecutor, records: StorageSchemas['record_ids'], instanceId: string) {
   return db
     .select({ id: max(records.record_id) })
@@ -23,6 +25,7 @@ export class IdSlot {
     db: CentralExecutor,
     schemas: StorageSchemas,
     instanceId: string,
+    counter: Counter,
     size: number,
     observedId: number
   ): Promise<IdSlot> {
@@ -31,20 +34,26 @@ export class IdSlot {
     if (observedId >= limit) {
       throw new RangeError('ID space is exhausted')
     }
-    const floor = sql`greatest(${observedId}::bigint, coalesce(${highestStoredId(db, records, instanceId)}, 1))`
+    const floor = counter === 'record'
+      ? sql`greatest(${observedId}::bigint, coalesce(${highestStoredId(db, records, instanceId)}, 1))`
+      : sql`0::bigint`
 
     const [range] = await db
       .insert(counters)
-      .values({ instance_id: instanceId, reserved_through: sql`least(${floor} + ${size}::bigint, ${limit}::bigint)` })
+      .values({
+        instance_id: instanceId,
+        counter,
+        reserved_through: sql`least(${floor} + ${size}::bigint, ${limit}::bigint)`
+      })
       .onConflictDoUpdate({
-        target: counters.instance_id,
+        target: [counters.instance_id, counters.counter],
         set: {
           reserved_through: sql`least(greatest(${counters.reserved_through}, ${floor}::bigint) + ${size}::bigint, ${limit}::bigint)`
         },
         setWhere: lt(counters.reserved_through, limit)
       })
       .returning({
-        first_id: sql<number>`greatest(coalesce(old.reserved_through, 1), ${floor}::bigint) + 1`.mapWith(Number),
+        first_id: sql<number>`greatest(coalesce(old.reserved_through, 0), ${floor}::bigint) + 1`.mapWith(Number),
         last_id: counters.reserved_through
       })
     if (!range || range.first_id > range.last_id) {

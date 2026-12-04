@@ -1,7 +1,6 @@
 import { eq, sql, type AnyColumn } from 'drizzle-orm'
 import type { PgQueryResultHKT } from 'drizzle-orm/pg-core'
 import type { PgAsyncDatabase } from 'drizzle-orm/pg-core/async'
-import { createCentralPiCommitSequence } from './schema/sequences.js'
 import { createCentralPiTableDefinitions } from './schema/tables.js'
 
 /** Native database or transaction shared by asynchronous PostgreSQL drivers. */
@@ -20,18 +19,13 @@ export function centralDB<const TPrefix extends string>(
 export function centralDB(db: CentralExecutor, prefix = 'central_pi') {
   return {
     db,
-    schemas: {
-      ...createCentralPiTableDefinitions(prefix),
-      commit_seq: createCentralPiCommitSequence(prefix)
-    }
+    schemas: createCentralPiTableDefinitions(prefix)
   }
 }
 
 export type CentralDatabase<TPrefix extends string = string> = {
   db: CentralExecutor
-  schemas: ReturnType<typeof createCentralPiTableDefinitions<TPrefix>> & {
-    commit_seq: ReturnType<typeof createCentralPiCommitSequence>
-  }
+  schemas: ReturnType<typeof createCentralPiTableDefinitions<TPrefix>>
 }
 
 export type StorageSchemas = CentralDatabase['schemas']

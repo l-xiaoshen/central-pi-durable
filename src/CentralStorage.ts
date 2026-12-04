@@ -38,6 +38,8 @@ export class CentralStorage<TPrefix extends string = string> implements Storage 
   private readonly entries: EntryReads
   private readonly documents: DocumentReads
   private readonly ids: IdMinter
+  private readonly sequences: IdMinter
+  private pendingCommit: Promise<void> = Promise.resolve()
 
   constructor(
     private readonly database: CentralDatabase<TPrefix>,
@@ -47,7 +49,8 @@ export class CentralStorage<TPrefix extends string = string> implements Storage 
     if (!isWellFormedTextWithoutNul(instanceId)) {
       throw new RangeError('Storage instance ID must be well-formed Unicode without NUL')
     }
-    this.ids = new IdMinter(database, instanceId, options.idSlotSize)
+    this.ids = new IdMinter(database, instanceId, 'record', options.idSlotSize)
+    this.sequences = new IdMinter(database, instanceId, 'commit', options.idSlotSize)
     this.records = new RecordReads(database.db, instanceId, database.schemas)
     this.entries = new EntryReads(database.db, instanceId, database.schemas)
     this.documents = new DocumentReads(database.db, instanceId, database.schemas)
@@ -59,7 +62,15 @@ export class CentralStorage<TPrefix extends string = string> implements Storage 
     receive: (index: number, seq: Seq) => void,
     _context: Context
   ): Promise<CommitResult> {
-    return commit(this.database, this.instanceId, batches, receive, (id) => this.ids.observe(id))
+    // A slot reserved inside a transaction can only be reused after that transaction commits.
+    const result = this.pendingCommit.then(() =>
+      commit(this.database, this.instanceId, batches, receive, this.ids, this.sequences)
+    )
+    this.pendingCommit = result.then(
+      () => undefined,
+      () => this.sequences.discardSlot()
+    )
+    return result
   }
 
   @assertOpen
@@ -143,6 +154,7 @@ export class CentralStorage<TPrefix extends string = string> implements Storage 
 
   async close(_context: Context): Promise<void> {
     closedInstances.add(this)
+    await this.pendingCommit
   }
 }
 

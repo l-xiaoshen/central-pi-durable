@@ -16,7 +16,7 @@ npm install central-pi-durable
 
 ## Schema exports
 
-Re-export the adapter's tables, sequence, and enums from your application's
+Re-export the adapter's tables and enums from your application's
 Drizzle schema module.
 
 ```ts
@@ -31,7 +31,6 @@ export const {
   central_pi_document_revisions: document_revisions,
   central_pi_record_ids: record_ids,
   central_pi_id_counters: id_counters,
-  central_pi_commit_seq,
   central_pi_record_type,
   central_pi_document_revision_kind
 } = createCentralPiSchemas().schemas

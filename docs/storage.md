@@ -2,7 +2,7 @@
 
 ## Schema setup
 
-Export the adapter's tables, sequence, and enums from a schema file that Drizzle Kit
+Export the adapter's tables and enums from a schema file that Drizzle Kit
 loads, such as `database/pi-schema.ts`. The export names below also let you use
 Drizzle's relational queries.
 
@@ -18,7 +18,6 @@ export const {
   central_pi_document_revisions: document_revisions,
   central_pi_record_ids: record_ids,
   central_pi_id_counters: id_counters,
-  central_pi_commit_seq,
   central_pi_record_type,
   central_pi_document_revision_kind
 } = createCentralPiSchemas().schemas
@@ -83,9 +82,16 @@ documents support current reads.
 
 ## IDs and commits
 
-Each instance reserves 42 record IDs at a time. Unused IDs stay reserved across
-restarts, so gaps are normal. To change the reservation size, pass
-`{ idSlotSize: 100 }` as the third argument to `CentralStorage`.
+Each instance reserves record IDs and commit numbers independently in
+`id_counters`, keyed by `(instance_id, counter)`. Both counters reserve 42
+values at a time by default. Pass `{ idSlotSize: 100 }` as the third argument to
+`CentralStorage` to change both reservation sizes. Unused values stay reserved
+across restarts, so gaps are normal.
+
+Commit numbers increase within one instance. Each stored batch gets its own
+number, shared by its entries and document changes. When upgrading to 0.7.0,
+preserve the existing `record` reservations and initialize each `commit` counter's
+`reserved_through` at or above the last number issued by the old sequence.
 
 A commit processes batches in order and returns `{ kind: 'stored', stored }`
 when all batches succeed. If a batch is refused, the result is

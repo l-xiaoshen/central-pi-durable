@@ -1,8 +1,9 @@
 import type { CommitResult, Seq, StorageWrite } from '@earendil-works/pi-durable'
-import { and, eq, inArray, sql, type SQLWrapper } from 'drizzle-orm'
+import { and, eq, inArray, type SQLWrapper } from 'drizzle-orm'
 import type { CentralDatabase, CentralExecutor, StorageSchemas } from '../database.js'
 import { documentActions, documentStatements, readCopySources, readDocumentMetadata } from './document_writes.js'
 import { DocumentReads } from './DocumentReads.js'
+import type { IdMinter } from './IdMinter.js'
 import { recordStatements, writtenRecordId } from './record_writes.js'
 import { CommitRefusal } from './refusal.js'
 
@@ -18,7 +19,8 @@ export async function commit<TPrefix extends string>(
   instanceId: string,
   batches: readonly (readonly StorageWrite[])[],
   receive: (index: number, seq: Seq) => void,
-  observeId: (id: number) => void
+  ids: IdMinter,
+  sequences: IdMinter
 ): Promise<CommitResult> {
   if (batches.length === 0) {
     return { kind: 'stored', stored: 0 }
@@ -27,7 +29,8 @@ export async function commit<TPrefix extends string>(
     const receipts: { seq: Seq; highestId: number }[] = []
     for (const writes of batches) {
       try {
-        receipts.push(await storeBatch(tx, database.schemas, instanceId, writes))
+        const seq = (await sequences.mint(tx)) as Seq
+        receipts.push(await storeBatch(tx, database.schemas, instanceId, writes, seq))
       } catch (error) {
         if (!(error instanceof CommitRefusal)) {
           throw error
@@ -38,7 +41,7 @@ export async function commit<TPrefix extends string>(
     return { receipts, refused: undefined }
   })
   if (receipts.length > 0) {
-    observeId(receipts.reduce((highest, receipt) => Math.max(highest, receipt.highestId), 1))
+    ids.observe(receipts.reduce((highest, receipt) => Math.max(highest, receipt.highestId), 1))
   }
   receipts.forEach(({ seq }, index) => receive(index, seq))
   if (refused !== undefined) {
@@ -52,21 +55,17 @@ async function storeBatch(
   tx: CentralExecutor,
   schemas: StorageSchemas,
   instanceId: string,
-  writes: readonly StorageWrite[]
+  writes: readonly StorageWrite[],
+  seq: Seq
 ) {
   const ids = recordIds(writes)
   const actions = documentActions(writes)
   const documents = new DocumentReads(tx, instanceId, schemas)
-  const [ownership, metadata, copies, sequence] = await Promise.all([
+  const [ownership, metadata, copies] = await Promise.all([
     readRecordIds(tx, schemas.record_ids, instanceId, ids),
     readDocumentMetadata(tx, schemas, instanceId, actions),
-    readCopySources(documents, actions),
-    tx.execute<{ seq: string | number }>(
-      sql`select nextval(quote_ident(${schemas.commit_seq.seqName})::regclass) as seq`,
-      'objects'
-    )
+    readCopySources(documents, actions)
   ])
-  const seq = Number(sequence[0]!.seq) as Seq
   const statements = [
     ...recordStatements(tx, schemas, instanceId, writes, seq, ownership),
     ...documentStatements(tx, schemas, instanceId, actions, metadata, copies, seq)

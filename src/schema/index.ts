@@ -1,10 +1,8 @@
 import { buildCentralPiRelations } from '../relations.js'
 import { createCentralPiDocumentRevisionKind } from './documents.js'
 import { createCentralPiRecordType } from './record_ids.js'
-import { createCentralPiSequences, type CentralPiSequences } from './sequences.js'
 import { createCentralPiTables, type CentralPiTables } from './tables.js'
 
-export { type CentralPiSequences, createCentralPiSequences } from './sequences.js'
 export { type CentralPiTables, createCentralPiTables } from './tables.js'
 
 export function createCentralPiSchemas(prefix?: undefined): CentralPiSchemas<'central_pi'>
@@ -16,14 +14,13 @@ export function createCentralPiSchemas(prefix = 'central_pi') {
   const tables = createCentralPiTables(prefix)
   const schemas = {
     ...tables,
-    ...createCentralPiSequences(prefix),
     ...createEnums(prefix)
   }
   return { schemas, relations: buildCentralPiRelations }
 }
 
 export type CentralPiSchemas<TPrefix extends string = string> = {
-  schemas: CentralPiTables<TPrefix> & CentralPiSequences<TPrefix> & CentralPiEnums<TPrefix>
+  schemas: CentralPiTables<TPrefix> & CentralPiEnums<TPrefix>
   relations: typeof buildCentralPiRelations
 }
 

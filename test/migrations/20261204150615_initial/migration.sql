@@ -1,6 +1,5 @@
 CREATE TYPE "central_pi_document_revision_kind" AS ENUM('base', 'delta');--> statement-breakpoint
 CREATE TYPE "central_pi_record_type" AS ENUM('conversation', 'entry', 'task', 'submission', 'document');--> statement-breakpoint
-CREATE SEQUENCE "public"."central_pi_commit_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9007199254740991 START WITH 1 CACHE 1;--> statement-breakpoint
 CREATE TABLE "central_pi_conversations" (
 	"instance_id" text,
 	"conversation_id" bigint GENERATED ALWAYS AS (("record" ->> 'id')::bigint) STORED,
@@ -49,8 +48,10 @@ CREATE TABLE "central_pi_entries" (
 );
 --> statement-breakpoint
 CREATE TABLE "central_pi_id_counters" (
-	"instance_id" text PRIMARY KEY,
-	"reserved_through" bigint NOT NULL
+	"instance_id" text,
+	"counter" text DEFAULT 'record',
+	"reserved_through" bigint NOT NULL,
+	CONSTRAINT "central_pi_id_counters_pkey" PRIMARY KEY("instance_id","counter")
 );
 --> statement-breakpoint
 CREATE TABLE "central_pi_record_ids" (
